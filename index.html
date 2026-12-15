@@ -37,7 +37,7 @@
   .opt{border:3px solid var(--line);background:var(--card);border-radius:20px;padding:12px 10px;text-align:center;font-size:22px;
     display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
   .opt small{font-size:16px;color:var(--muted)}
-  .opt .icons{display:flex;align-items:center;justify-content:center;gap:4px;min-height:52px}
+  .opt .icons{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-height:52px;max-width:100%}
   .opt.sel{border-color:var(--accent);background:#fff3e6;box-shadow:0 0 0 3px #ffd2b0 inset}
   .opt:active{transform:scale(.97)}
   .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -154,7 +154,7 @@
     <button class="opt" data-val="bill"><div class="icons" data-icons="5000,1000"></div>지폐<small>5000원 + 1000원</small></button>
     <button class="opt" data-val="big"><div class="icons" data-icons="50000,10000"></div>큰 지폐<small>50000원 + 10000원</small></button>
     <button class="opt" data-val="mix"><div class="icons" data-icons="500,1000"></div>번갈아<small>동전, 지폐 번갈아 나와요</small></button>
-    <button class="opt" data-val="all"><div class="icons" data-icons="5000,1000,500,100"></div>도전!<small>지폐와 동전 함께</small></button>
+    <button class="opt" data-val="all"><div class="icons" data-icons="5000,500,100"></div>도전!<small>지폐와 동전 함께</small></button>
   </div>
 
   <h3 class="step"><span>2</span>작은 돈은 몇 개까지?</h3>
