@@ -338,7 +338,7 @@
     level: { easy: '쉬움', normal: '보통', hard: '어려움' }
   };
   const ROUND = 10;
-  const state = { kind: 'coin', level: 'easy', mode: null, idx: 0, stars: 0, marks: [], p: null, firstTry: true, lastTotal: null, busy: false, lastMix: null };
+  const state = { kind: 'coin', level: 'easy', mode: null, idx: 0, stars: 0, marks: [], p: null, firstTry: true, lastTotal: null, busy: false, lastMix: null, pid: 0 };
   let demoToken = 0;
 
   function show(id) {
@@ -365,7 +365,7 @@
   };
 
   function goHome() {
-    demoToken++; state.busy = false;
+    demoToken++; state.pid++; state.busy = false;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     show('home');
   }
@@ -402,7 +402,7 @@
   }
 
   function nextProblem() {
-    demoToken++; state.busy = false;
+    demoToken++; state.pid++; state.busy = false;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (state.idx >= ROUND) return showResult();
     state.firstTry = true;
@@ -560,7 +560,9 @@
           done = true; b.classList.add('right'); sfx.good(); celebrate();
           setPrompt(`맞아요! <span class="target">${fmt(v)}원</span> 🎉<span class="sub">${readKo(v)} 원</span>`);
           finishProblem(state.firstTry);
+          const pid = state.pid;
           say('맞아요!'); await wait(900);
+          if (pid !== state.pid) return;
           const r = await demo(els);
           if (r !== null) say(`모두 ${readKo(v)}원`);
         } else {
@@ -642,7 +644,9 @@
         const usedBig = els.some(e => e._v === denoms[0]) && els.length <= p.items.length;
         setPrompt(`딩동댕! <span class="target">${fmt(T)}원</span> 완성 🎉${usedBig ? '<span class="sub">큰 돈을 잘 사용했어요 👍</span>' : ''}`);
         finishProblem(state.firstTry);
+        const pid = state.pid;
         say('딩동댕!'); await wait(800);
+        if (pid !== state.pid) return;
         const r = await demo(els);
         if (r !== null) say(`${readKo(T)}원 완성!`);
       } else {
